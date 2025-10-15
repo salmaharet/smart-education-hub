@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Contact Us - Smart Education Hub</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    /* 🌿 Global Styles */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --primary: #800000;
+      --secondary: #1e90ff;
+      --accent: #ff6b35;
+      --light: #f9f9f9;
+      --dark: #2c3e50;
+      --gray: #555;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background-color: var(--light);
+      color: var(--dark);
+      line-height: 1.6;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 12px 30px;
+      border-radius: 30px;
+      font-weight: 600;
+      text-align: center;
+      transition: all 0.3s ease;
+      cursor: pointer;
+      border: none;
+      font-size: 1rem;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background: #5a0000;
+      transform: translateY(-3px);
+      box-shadow: 0 10px 20px rgba(128, 0, 0, 0.2);
+    }
+
+    /* 🌐 Advanced Navbar */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background-color: var(--primary);
+      padding: 15px 30px;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+      transition: all 0.3s ease;
+    }
+
+    .navbar.scrolled {
+      padding: 10px 30px;
+      background-color: rgba(128, 0, 0, 0.95);
+      backdrop-filter: blur(10px);
+    }
+
+    .logo {
+      font-size: 1.8rem;
+      font-weight: bold;
+      color: #fff;
+      display: flex;
+      align-items: center;
+    }
+
+    .logo i {
+      margin-right: 10px;
+      font-size: 2rem;
+    }
+
+    .logo span {
+      color: var(--secondary);
+    }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 25px;
+    }
+
+    .nav-links li a {
+      color: #fff;
+      padding: 8px 15px;
+      border-radius: 20px;
+      transition: all 0.3s;
+      font-weight: 500;
+      position: relative;
+    }
+
+    .nav-links li a::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      width: 0;
+      height: 2px;
+      background: var(--secondary);
+      transition: all 0.3s;
+      transform: translateX(-50%);
+    }
+
+    .nav-links li a:hover::after {
+      width: 80%;
+    }
+
+    .nav-links li a:hover {
+      color: var(--secondary);
+    }
+
+    .login-btn {
+      background-color: var(--secondary);
+      border-radius: 20px;
+      padding: 8px 20px;
+    }
+
+    .login-btn:hover {
+      background-color: #0d6efd;
+      transform: translateY(-2px);
+    }
+
+    /* Mobile Menu Toggle */
+    .menu-toggle {
+      display: none;
+      flex-direction: column;
+      cursor: pointer;
+    }
+
+    .menu-toggle span {
+      width: 25px;
+      height: 3px;
+      background-color: #fff;
+      margin: 3px 0;
+      transition: 0.3s;
+      border-radius: 2px;
+    }
+
+    /* Responsive Styles */
+    @media (max-width: 768px) {
+      .menu-toggle {
+        display: flex;
+      }
+
+      .nav-links {
+        position: fixed;
+        top: 70px;
+        left: 0;
+        width: 100%;
+        background-color: var(--primary);
+        flex-direction: column;
+        align-items: center;
+        padding: 30px 0;
+        transform: translateY(-100%);
+        opacity: 0;
+        transition: transform 0.4s ease, opacity 0.4s ease;
+        z-index: 999;
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+      }
+
+      .nav-links.active {
+        transform: translateY(0);
+        opacity: 1;
+      }
+
+      .nav-links li {
+        margin: 15px 0;
+      }
+    }
+
+    /* Main content padding to account for fixed navbar */
+    main {
+      margin-top: 70px;
+      flex: 1;
+    }
+
+    /* 🏠 Contact Hero Section */
+    .contact-hero {
+      background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), 
+                  url('https://images.unsplash.com/photo-1516321318423-f06f85e504b3?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80') center/cover no-repeat;
+      color: #fff;
+      text-align: center;
+      padding: 100px 20px 60px;
+    }
+
+    .contact-hero h1 {
+      font-size: 2.5rem;
+      margin-bottom: 15px;
+      text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+    }
+
+    .contact-hero p {
+      font-size: 1.1rem;
+      max-width: 700px;
+      margin: 0 auto;
+      text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+    }
+
+    /* 📞 Contact Info Section */
+    .contact-info-section {
+      max-width: 1100px;
+      margin: 60px auto;
+      padding: 0 20px;
+      text-align: center;
+    }
+
+    .contact-info-section h2 {
+      font-size: 2rem;
+      color: var(--dark);
+      margin-bottom: 40px;
+      position: relative;
+    }
+
+    .contact-info-section h2::after {
+      content: '';
+      display: block;
+      width: 80px;
+      height: 3px;
+      background-color: var(--secondary);
+      margin: 10px auto;
+    }
+
+    .contact-methods {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 30px;
+      margin-bottom: 50px;
+    }
+
+    .contact-method {
+      background-color: #fff;
+      width: 250px;
+      padding: 30px 20px;
+      border-radius: 10px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .contact-method:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+    }
+
+    .contact-icon {
+      font-size: 2.5rem;
+      margin-bottom: 15px;
+      color: var(--primary);
+    }
+
+    .contact-method h3 {
+      font-size: 1.3rem;
+      color: var(--dark);
+      margin-bottom: 10px;
+    }
+
+    .contact-method p {
+      color: var(--gray);
+      margin-bottom: 5px;
+    }
+
+    .contact-method a {
+      color: var(--secondary);
+      transition: color 0.3s;
+    }
+
+    .contact-method a:hover {
+      color: #0d6efd;
+      text-decoration: underline;
+    }
+
+    /* 📍 Location Section */
+    .location-section {
+      max-width: 1100px;
+      margin: 60px auto;
+      padding: 0 20px;
+      text-align: center;
+    }
+
+    .location-section h2 {
+      font-size: 2rem;
+      color: var(--dark);
+      margin-bottom: 30px;
+      position: relative;
+    }
+
+    .location-section h2::after {
+      content: '';
+      display: block;
+      width: 80px;
+      height: 3px;
+      background-color: var(--secondary);
+      margin: 10px auto;
+    }
+
+    .location-content {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 40px;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .location-info {
+      flex: 1 1 400px;
+      text-align: left;
+      background-color: #fff;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    .location-info h3 {
+      font-size: 1.5rem;
+      color: var(--primary);
+      margin-bottom: 20px;
+    }
+
+    .location-info p {
+      margin-bottom: 15px;
+      color: var(--gray);
+      display: flex;
+      align-items: flex-start;
+    }
+
+    .location-info i {
+      margin-right: 10px;
+      color: var(--secondary);
+      min-width: 20px;
+    }
+
+    .location-map {
+      flex: 1 1 400px;
+      height: 300px;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    .location-map iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+
+    /* ✉️ Contact Form Section */
+    .contact-form-section {
+      max-width: 1100px;
+      margin: 60px auto;
+      padding: 0 20px;
+      text-align: center;
+    }
+
+    .contact-form-section h2 {
+      font-size: 2rem;
+      color: var(--dark);
+      margin-bottom: 30px;
+      position: relative;
+    }
+
+    .contact-form-section h2::after {
+      content: '';
+      display: block;
+      width: 80px;
+      height: 3px;
+      background-color: var(--secondary);
+      margin: 10px auto;
+    }
+
+    .form-container {
+      max-width: 800px;
+      margin: 0 auto;
+      background-color: #fff;
+      padding: 40px;
+      border-radius: 10px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    .contact-form {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .form-group {
+      flex: 1 1 100%;
+      text-align: left;
+    }
+
+    .form-group.half {
+      flex: 1 1 calc(50% - 10px);
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 600;
+      color: var(--dark);
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 12px 15px;
+      border: 1px solid #ddd;
+      border-radius: 5px;
+      font-size: 1rem;
+      font-family: inherit;
+      transition: border-color 0.3s;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--secondary);
+      box-shadow: 0 0 0 2px rgba(30, 144, 255, 0.2);
+    }
+
+    .form-group textarea {
+      resize: vertical;
+      min-height: 150px;
+    }
+
+    .submit-btn {
+      background-color: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 12px 30px;
+      border-radius: 25px;
+      cursor: pointer;
+      font-size: 1rem;
+      font-weight: 600;
+      transition: background-color 0.3s, transform 0.2s;
+      margin-top: 10px;
+    }
+
+    .submit-btn:hover {
+      background-color: #5a0000;
+      transform: translateY(-2px);
+    }
+
+   
+
+    /* 🌍 Advanced Footer */
+    footer {
+      background: var(--dark);
+      color: white;
+      padding: 70px 0 20px;
+      margin-top: auto;
+    }
+
+    .footer-content {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 40px;
+      margin-bottom: 50px;
+    }
+
+    .footer-column h3 {
+      font-size: 1.3rem;
+      margin-bottom: 25px;
+      position: relative;
+      padding-bottom: 10px;
+    }
+
+    .footer-column h3::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 40px;
+      height: 3px;
+      background: var(--secondary);
+    }
+
+    .footer-links {
+      list-style: none;
+    }
+
+    .footer-links li {
+      margin-bottom: 12px;
+    }
+
+    .footer-links a {
+      color: #bbb;
+      transition: all 0.3s;
+    }
+
+    .footer-links a:hover {
+      color: var(--secondary);
+      padding-left: 5px;
+    }
+
+    .social-links {
+      display: flex;
+      gap: 15px;
+      margin-top: 20px;
+    }
+
+    .social-link {
+      width: 45px;
+      height: 45px;
+      background: var(--primary);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      transition: all 0.3s;
+    }
+
+    .social-link:hover {
+      background: var(--secondary);
+      transform: translateY(-5px);
+    }
+
+    .footer-bottom {
+      text-align: center;
+      padding-top: 30px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      color: #bbb;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 992px) {
+      .footer-content {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .contact-hero h1 {
+        font-size: 2rem;
+      }
+      
+      .contact-hero p {
+        font-size: 1rem;
+      }
+      
+      .contact-info-section h2,
+      .location-section h2,
+      .contact-form-section h2,
+      .faq-section h2 {
+        font-size: 1.7rem;
+      }
+      
+      .location-content {
+        flex-direction: column;
+      }
+      
+      .location-info {
+        text-align: center;
+      }
+      
+      .form-group.half {
+        flex: 1 1 100%;
+      }
+      
+      .footer-content {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 🌟 Advanced Navbar -->
+  <header>
+    <nav class="navbar" id="navbar">
+      <div class="logo">
+        <i class="fas fa-graduation-cap"></i>
+        Smart<span>Hub</span>
+      </div>
+      
+      <!-- Mobile Menu Toggle -->
+      <div class="menu-toggle" id="menu-toggle">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+      
+      <ul class="nav-links" id="nav-links">
+        <li><a href="/index.html">Home</a></li>
+        <li><a href="/about.html">About</a></li>
+        <li><a href="/courses.html">Courses</a></li>
+        <li><a href="/contact.html">Contact</a></li>
+        <li><a href="/login.html" class="login-btn">Login</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Main Content -->
+  <main>
+    <!-- 🏠 Contact Hero Section -->
+    <section class="contact-hero">
+      <h1>Get In Touch</h1>
+      <p>We're here to help and answer any questions you might have. We look forward to hearing from you.</p>
+    </section>
+
+    <!-- 📞 Contact Info Section -->
+    <section class="contact-info-section">
+      <h2>Contact Information</h2>
+      <div class="contact-methods">
+        <div class="contact-method">
+          <div class="contact-icon">📧</div>
+          <h3>Email Us</h3>
+          <p>General Inquiries:</p>
+          <p><a href="mailto:info@smarteduhub.org">info@smarteduhub.org</a></p>
+          <p>Support:</p>
+          <p><a href="mailto:support@smarteduhub.org">support@smarteduhub.org</a></p>
+        </div>
+        
+        <div class="contact-method">
+          <div class="contact-icon">📞</div>
+          <h3>Call Us</h3>
+          <p>Main Office:</p>
+          <p><a href="tel:+254700123456">+254 700 123 456</a></p>
+          <p>Support Line:</p>
+          <p><a href="tel:+254711987654">+254 711 987 654</a></p>
+        </div>
+        
+        <div class="contact-method">
+          <div class="contact-icon">🕒</div>
+          <h3>Office Hours</h3>
+          <p>Monday - Friday</p>
+          <p>8:00 AM - 6:00 PM EAT</p>
+          <p>Saturday: 9:00 AM - 1:00 PM</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 📍 Location Section -->
+    <section class="location-section" id="contact">
+      <h2>Our Location</h2>
+      <div class="location-content">
+        <div class="location-info">
+          <h3>Smart Education Hub Headquarters</h3>
+          <p><i>📍</i> Garissa Road, North Eastern Kenya</p>
+          <p><i>🏢</i> Education Complex, 2nd Floor</p>
+          <p><i>📮</i> P.O. Box 12345, Garissa 70100</p>
+          <p><i>🌐</i> North Eastern Kenya</p>
+          <p><i>🕒</i> Open Monday - Friday: 8:00 AM - 6:00 PM</p>
+          <p><i>🕒</i> Saturday: 9:00 AM - 1:00 PM</p>
+        </div>
+        <div class="location-map">
+          <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3989.092365610637!2d39.64621517500731!3d-0.4532994352204742!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x1825ef5f5d5d5d5d%3A0x5d5d5d5d5d5d5d5d!2sNorth%20Eastern%2C%20Kenya!5e0!3m2!1sen!2ske!4v1641234567890!5m2!1sen!2ske" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+      </div>
+    </section>
+
+    <!-- ✉️ Contact Form Section -->
+    <section class="contact-form-section">
+      <h2>Send Us a Message</h2>
+      <div class="form-container">
+        <form class="contact-form" id="contactForm">
+          <div class="form-group half">
+            <label for="firstName">First Name *</label>
+            <input type="text" id="firstName" name="firstName" required>
+          </div>
+          
+          <div class="form-group half">
+            <label for="lastName">Last Name *</label>
+            <input type="text" id="lastName" name="lastName" required>
+          </div>
+          
+          <div class="form-group half">
+            <label for="email">Email Address *</label>
+            <input type="email" id="email" name="email" required>
+          </div>
+          
+          <div class="form-group half">
+            <label for="phone">Phone Number</label>
+            <input type="tel" id="phone" name="phone">
+          </div>
+          
+          <div class="form-group">
+            <label for="subject">Subject *</label>
+            <select id="subject" name="subject" required>
+              <option value="">Select a course</option>
+              <option value="general">Data Science</option>
+              <option value="support">Web Development</option>
+              <option value="partnership">Graphic Design</option>
+              <option value="feedback">Environmental Science</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+          
+          <div class="form-group">
+            <label for="message">Message *</label>
+            <textarea id="message" name="message" placeholder="Please type your message here..." required></textarea>
+          </div>
+          
+          <div class="form-group">
+            <button type="submit" class="submit-btn">Send Message</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+   
+  <!-- 🌍 Advanced Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-column">
+          <h3>Smart Education Hub</h3>
+          <p>Empowering students and teachers in North Eastern Kenya with equal access to quality learning resources.</p>
+          <div class="social-links">
+            <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+            <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+            <a href="#" class="social-link"><i class="fab fa-linkedin-in"></i></a>
+          </div>
+        </div>
+        <div class="footer-column">
+          <h3>Quick Links</h3>
+          <ul class="footer-links">
+            <li><a href="/index.html">Home</a></li>
+            <li><a href="/about.html">About Us</a></li>
+            <li><a href="/courses.html">Courses</a></li>
+            <li><a href="/contact.html">Contact</a></li>
+            <li><a href="/login.html">Login</a></li>
+          </ul>
+        </div>
+        <div class="footer-column">
+          <h3>Courses</h3>
+          <ul class="footer-links">
+            <li><a href="/courses.html">Web Development</a></li>
+            <li><a href="/courses.html">Data Analysis</a></li>
+            <li><a href="/courses.html">Graphic Design</a></li>
+            <li><a href="/courses.html">Mathematics</a></li>
+            <li><a href="/courses.html">Science</a></li>
+          </ul>
+        </div>
+        <div class="footer-column">
+          <h3>Contact Info</h3>
+          <ul class="footer-links">
+            <li><i class="fas fa-map-marker-alt"></i> North Eastern Kenya</li>
+            <li><i class="fas fa-phone"></i> +254 700 123 456</li>
+            <li><i class="fas fa-envelope"></i> info@smarteduhub.org</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2025 Smart Education Hub. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  
+</body>
+</html>

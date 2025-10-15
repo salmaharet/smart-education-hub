@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Login - Smart Education Hub</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    /* 🌿 Global Styles */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --primary: #800000;
+      --secondary: #1e90ff;
+      --accent: #ff6b35;
+      --light: #f9f9f9;
+      --dark: #2c3e50;
+      --gray: #555;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background-color: var(--light);
+      color: var(--dark);
+      line-height: 1.6;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* 🌐 Advanced Navbar */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background-color: var(--primary);
+      padding: 15px 30px;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+      transition: all 0.3s ease;
+    }
+
+    .navbar.scrolled {
+      padding: 10px 30px;
+      background-color: rgba(128, 0, 0, 0.95);
+      backdrop-filter: blur(10px);
+    }
+
+    .logo {
+      font-size: 1.8rem;
+      font-weight: bold;
+      color: #fff;
+      display: flex;
+      align-items: center;
+    }
+
+    .logo i {
+      margin-right: 10px;
+      font-size: 2rem;
+    }
+
+    .logo span {
+      color: var(--secondary);
+    }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 25px;
+    }
+
+    .nav-links li a {
+      color: #fff;
+      padding: 8px 15px;
+      border-radius: 20px;
+      transition: all 0.3s;
+      font-weight: 500;
+      position: relative;
+    }
+
+    .nav-links li a::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      width: 0;
+      height: 2px;
+      background: var(--secondary);
+      transition: all 0.3s;
+      transform: translateX(-50%);
+    }
+
+    .nav-links li a:hover::after {
+      width: 80%;
+    }
+
+    .nav-links li a:hover {
+      color: var(--secondary);
+    }
+
+    .login-btn {
+      background-color: var(--secondary);
+      border-radius: 20px;
+      padding: 8px 20px;
+    }
+
+    .login-btn:hover {
+      background-color: #0d6efd;
+      transform: translateY(-2px);
+    }
+
+    /* Mobile Menu Toggle */
+    .menu-toggle {
+      display: none;
+      flex-direction: column;
+      cursor: pointer;
+    }
+
+    .menu-toggle span {
+      width: 25px;
+      height: 3px;
+      background-color: #fff;
+      margin: 3px 0;
+      transition: 0.3s;
+      border-radius: 2px;
+    }
+
+    /* Responsive Styles */
+    @media (max-width: 768px) {
+      .menu-toggle {
+        display: flex;
+      }
+
+      .nav-links {
+        position: fixed;
+        top: 70px;
+        left: 0;
+        width: 100%;
+        background-color: var(--primary);
+        flex-direction: column;
+        align-items: center;
+        padding: 30px 0;
+        transform: translateY(-100%);
+        opacity: 0;
+        transition: transform 0.4s ease, opacity 0.4s ease;
+        z-index: 999;
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+      }
+
+      .nav-links.active {
+        transform: translateY(0);
+        opacity: 1;
+      }
+
+      .nav-links li {
+        margin: 15px 0;
+      }
+    }
+
+    /* Main content padding to account for fixed navbar */
+    main {
+      margin-top: 70px;
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px;
+    }
+
+    /* 🔐 Authentication Section */
+    .auth-section {
+      width: 100%;
+      max-width: 450px;
+      margin: 0 auto;
+    }
+
+    .auth-container {
+      background-color: #fff;
+      border-radius: 15px;
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+      overflow: hidden;
+      transition: transform 0.3s ease;
+    }
+
+    .auth-container:hover {
+      transform: translateY(-5px);
+    }
+
+    .auth-header {
+      text-align: center;
+      padding: 40px 20px 30px;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+      color: white;
+    }
+
+    .auth-header h1 {
+      font-size: 2rem;
+      margin-bottom: 10px;
+    }
+
+    .auth-header p {
+      font-size: 1rem;
+      opacity: 0.9;
+    }
+
+    /* Tab System using CSS only */
+    .auth-tabs {
+      display: flex;
+      border-bottom: 1px solid #eee;
+    }
+
+    .auth-tab {
+      flex: 1;
+      padding: 20px;
+      text-align: center;
+      background: none;
+      border: none;
+      font-size: 1.1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s;
+      color: var(--gray);
+    }
+
+    .auth-tab:hover {
+      background-color: #f8f9fa;
+    }
+
+    /* Hide radio buttons but use them for tab switching */
+    .tab-input {
+      display: none;
+    }
+
+    #login-tab:checked ~ .auth-tabs .login-tab-label,
+    #signup-tab:checked ~ .auth-tabs .signup-tab-label {
+      color: var(--primary);
+      border-bottom: 3px solid var(--primary);
+    }
+
+    /* Show the correct form based on selected tab */
+    .auth-forms {
+      padding: 40px;
+    }
+
+    .auth-form {
+      display: none;
+    }
+
+    #login-tab:checked ~ .auth-forms .login-form,
+    #signup-tab:checked ~ .auth-forms .signup-form {
+      display: block;
+      animation: fadeIn 0.5s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .form-group {
+      margin-bottom: 25px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 600;
+      color: var(--dark);
+    }
+
+    .form-input {
+      width: 100%;
+      padding: 15px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-family: inherit;
+      transition: border-color 0.3s, box-shadow 0.3s;
+    }
+
+    .form-input:focus {
+      outline: none;
+      border-color: var(--secondary);
+      box-shadow: 0 0 0 3px rgba(30, 144, 255, 0.2);
+    }
+
+    .password-input {
+      position: relative;
+    }
+
+    .password-toggle {
+      position: absolute;
+      right: 15px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: var(--gray);
+      font-size: 1rem;
+    }
+
+    .form-options {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 25px;
+    }
+
+    .remember-me {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.9rem;
+      color: var(--gray);
+    }
+
+    .remember-me input {
+      width: 16px;
+      height: 16px;
+    }
+
+    .forgot-password {
+      font-size: 0.9rem;
+      color: var(--secondary);
+      transition: color 0.3s;
+    }
+
+    .forgot-password:hover {
+      color: #0d6efd;
+      text-decoration: underline;
+    }
+
+    .submit-btn {
+      width: 100%;
+      background-color: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 15px;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.3s, transform 0.2s;
+      margin-bottom: 25px;
+    }
+
+    .submit-btn:hover {
+      background-color: #5a0000;
+      transform: translateY(-2px);
+    }
+
+    .submit-btn:active {
+      transform: translateY(0);
+    }
+
+    .divider {
+      text-align: center;
+      margin: 25px 0;
+      position: relative;
+      color: var(--gray);
+    }
+
+    .divider::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background-color: #eee;
+      z-index: 1;
+    }
+
+    .divider span {
+      background-color: #fff;
+      padding: 0 15px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .social-login {
+      display: flex;
+      gap: 15px;
+      margin-bottom: 25px;
+    }
+
+    .social-btn {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 12px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      background: none;
+      cursor: pointer;
+      transition: background-color 0.3s, transform 0.2s;
+      font-size: 0.9rem;
+    }
+
+    .social-btn:hover {
+      background-color: #f8f9fa;
+      transform: translateY(-2px);
+    }
+
+    .social-btn.google {
+      color: #db4437;
+    }
+
+    .social-btn.facebook {
+      color: #4267B2;
+    }
+
+    .auth-footer {
+      text-align: center;
+      margin-top: 20px;
+      font-size: 0.9rem;
+      color: var(--gray);
+    }
+
+    .auth-footer a {
+      color: var(--secondary);
+      font-weight: 600;
+      transition: color 0.3s;
+    }
+
+    .auth-footer a:hover {
+      color: #0d6efd;
+      text-decoration: underline;
+    }
+
+    /* 🌍 Advanced Footer */
+    footer {
+      background: var(--dark);
+      color: white;
+      padding: 70px 0 20px;
+      margin-top: auto;
+    }
+
+    .footer-content {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 40px;
+      margin-bottom: 50px;
+    }
+
+    .footer-column h3 {
+      font-size: 1.3rem;
+      margin-bottom: 25px;
+      position: relative;
+      padding-bottom: 10px;
+    }
+
+    .footer-column h3::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 40px;
+      height: 3px;
+      background: var(--secondary);
+    }
+
+    .footer-links {
+      list-style: none;
+    }
+
+    .footer-links li {
+      margin-bottom: 12px;
+    }
+
+    .footer-links a {
+      color: #bbb;
+      transition: all 0.3s;
+    }
+
+    .footer-links a:hover {
+      color: var(--secondary);
+      padding-left: 5px;
+    }
+
+    .social-links {
+      display: flex;
+      gap: 15px;
+      margin-top: 20px;
+    }
+
+    .social-link {
+      width: 45px;
+      height: 45px;
+      background: var(--primary);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      transition: all 0.3s;
+    }
+
+    .social-link:hover {
+      background: var(--secondary);
+      transform: translateY(-5px);
+    }
+
+    .footer-bottom {
+      text-align: center;
+      padding-top: 30px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      color: #bbb;
+    }
+
+   
+    
+  </style>
+</head>
+<body>
+
+  <!-- 🌟 Advanced Navbar -->
+  <header>
+    <nav class="navbar" id="navbar">
+      <div class="logo">
+        <i class="fas fa-graduation-cap"></i>
+        Smart<span>Hub</span>
+      </div>
+      
+      <!-- Mobile Menu Toggle -->
+      <div class="menu-toggle" id="menu-toggle">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+      
+      <ul class="nav-links" id="nav-links">
+        <li><a href="/index.html">Home</a></li>
+        <li><a href="/about.html">About</a></li>
+        <li><a href="/courses.html">Courses</a></li>
+        <li><a href="/contact.html">Contact</a></li>
+        <li><a href="/login.html" class="login-btn">Login</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Main Content -->
+  <main>
+    <section class="auth-section">
+      <div class="auth-container">
+        <div class="auth-header">
+          <h1>Welcome Back!</h1>
+          <p>Access your Smart Education Hub account to continue learning</p>
+        </div>
+        
+        <!-- Tab System using CSS radio buttons -->
+        <input type="radio" name="auth-tab" id="login-tab" class="tab-input" checked>
+        <input type="radio" name="auth-tab" id="signup-tab" class="tab-input">
+        
+        <div class="auth-tabs">
+          <label for="login-tab" class="auth-tab login-tab-label">Login</label>
+          <label for="signup-tab" class="auth-tab signup-tab-label">Sign Up</label>
+        </div>
+        
+        <div class="auth-forms">
+          <!-- Login Form -->
+          <form class="auth-form login-form" action="/login" method="POST">
+            <div class="form-group">
+              <label for="login-email">Email Address</label>
+              <input type="email" id="login-email" class="form-input" placeholder="Enter your email" required>
+            </div>
+            
+            <div class="form-group">
+              <label for="login-password">Password</label>
+              <div class="password-input">
+                <input type="password" id="login-password" class="form-input" placeholder="Enter your password" required>
+                <button type="button" class="password-toggle" onclick="togglePassword('login-password')">👁️</button>
+              </div>
+            </div>
+            
+            <div class="form-options">
+              <label class="remember-me">
+                <input type="checkbox" name="remember"> Remember me
+              </label>
+              <a href="/forgot-password.html" class="forgot-password">Forgot Password?</a>
+            </div>
+            
+            <button type="submit" class="submit-btn">Login to Your Account</button>
+            
+            <div class="divider">
+              <span>Or continue with</span>
+            </div>
+            
+            <div class="social-login">
+              <a href="#" class="social-btn google">
+                <span>G</span> Google
+              </a>
+              <a href="#" class="social-btn facebook">
+                <span>f</span> Facebook
+              </a>
+            </div>
+            
+            <div class="auth-footer">
+              Don't have an account? <label for="signup-tab" style="color: var(--secondary); font-weight: 600; cursor: pointer;">Sign up here</label>
+            </div>
+          </form>
+          
+          <!-- Signup Form -->
+          <form class="auth-form signup-form" action="/signup" method="POST">
+            <div class="form-group">
+              <label for="signup-name">Full Name</label>
+              <input type="text" id="signup-name" class="form-input" placeholder="Enter your full name" required>
+            </div>
+            
+            <div class="form-group">
+              <label for="signup-email">Email Address</label>
+              <input type="email" id="signup-email" class="form-input" placeholder="Enter your email" required>
+            </div>
+            
+            <div class="form-group">
+              <label for="signup-password">Password</label>
+              <div class="password-input">
+                <input type="password" id="signup-password" class="form-input" placeholder="Create a password" required>
+                <button type="button" class="password-toggle" onclick="togglePassword('signup-password')">👁️</button>
+              </div>
+              <small style="color: var(--gray); font-size: 0.8rem;">Password must be at least 8 characters</small>
+            </div>
+            
+            <div class="form-group">
+              <label for="signup-confirm-password">Confirm Password</label>
+              <div class="password-input">
+                <input type="password" id="signup-confirm-password" class="form-input" placeholder="Confirm your password" required>
+                <button type="button" class="password-toggle" onclick="togglePassword('signup-confirm-password')">👁️</button>
+              </div>
+            </div>
+            
+          
+            
+            <div class="form-group">
+              <label class="remember-me">
+                <input type="checkbox" name="terms" required> I agree to the <a href="/terms.html" style="color: var(--secondary);">Terms of Service</a> and <a href="/privacy.html" style="color: var(--secondary);">Privacy Policy</a>
+              </label>
+            </div>
+            
+            <button type="submit" class="submit-btn">Create Account</button>
+            
+            <div class="divider">
+              <span>Or sign up with</span>
+            </div>
+            
+            <div class="social-login">
+              <a href="/auth/google" class="social-btn google">
+                <span>G</span> Google
+              </a>
+              <a href="/auth/facebook" class="social-btn facebook">
+                <span>f</span> Facebook
+              </a>
+            </div>
+            
+            <div class="auth-footer">
+              Already have an account? <label for="login-tab" style="color: var(--secondary); font-weight: 600; cursor: pointer;">Login here</label>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 🌍 Advanced Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-column">
+          <h3>Smart Education Hub</h3>
+          <p>Empowering students and teachers in North Eastern Kenya with equal access to quality learning resources.</p>
+          <div class="social-links">
+            <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+            <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+            <a href="#" class="social-link"><i class="fab fa-linkedin-in"></i></a>
+          </div>
+        </div>
+        <div class="footer-column">
+          <h3>Quick Links</h3>
+          <ul class="footer-links">
+            <li><a href="/index.html">Home</a></li>
+            <li><a href="/about.html">About Us</a></li>
+            <li><a href="/courses.html">Courses</a></li>
+            <li><a href="/contact.html">Contact</a></li>
+            <li><a href="/login.html">Login</a></li>
+          </ul>
+        </div>
+        <div class="footer-column">
+          <h3>Courses</h3>
+          <ul class="footer-links">
+            <li><a href="/courses.html">Web Development</a></li>
+            <li><a href="/courses.html">Data Analysis</a></li>
+            <li><a href="/courses.html">Graphic Design</a></li>
+            <li><a href="/courses.html">Mathematics</a></li>
+            <li><a href="/courses.html">Science</a></li>
+          </ul>
+        </div>
+        <div class="footer-column">
+          <h3>Contact Info</h3>
+          <ul class="footer-links">
+            <li><i class="fas fa-map-marker-alt"></i> North Eastern Kenya</li>
+            <li><i class="fas fa-phone"></i> +254 700 123 456</li>
+            <li><i class="fas fa-envelope"></i> info@smarteduhub.org</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2025 Smart Education Hub. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  
+</body>
+</html>

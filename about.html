@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>About Us - Smart Education Hub</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    /* 🌿 Global Styles */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --primary: #800000;
+      --secondary: #1e90ff;
+      --accent: #ff6b35;
+      --light: #f9f9f9;
+      --dark: #2c3e50;
+      --gray: #555;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background-color: var(--light);
+      color: var(--dark);
+      line-height: 1.6;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 12px 30px;
+      border-radius: 30px;
+      font-weight: 600;
+      text-align: center;
+      transition: all 0.3s ease;
+      cursor: pointer;
+      border: none;
+      font-size: 1rem;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background: #5a0000;
+      transform: translateY(-3px);
+      box-shadow: 0 10px 20px rgba(128, 0, 0, 0.2);
+    }
+
+    /* 🌐 Advanced Navbar */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background-color: var(--primary);
+      padding: 15px 30px;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+      transition: all 0.3s ease;
+    }
+
+    .navbar.scrolled {
+      padding: 10px 30px;
+      background-color: rgba(128, 0, 0, 0.95);
+      backdrop-filter: blur(10px);
+    }
+
+    .logo {
+      font-size: 1.8rem;
+      font-weight: bold;
+      color: #fff;
+      display: flex;
+      align-items: center;
+    }
+
+    .logo i {
+      margin-right: 10px;
+      font-size: 2rem;
+    }
+
+    .logo span {
+      color: var(--secondary);
+    }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 25px;
+    }
+
+    .nav-links li a {
+      color: #fff;
+      padding: 8px 15px;
+      border-radius: 20px;
+      transition: all 0.3s;
+      font-weight: 500;
+      position: relative;
+    }
+
+    .nav-links li a::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      width: 0;
+      height: 2px;
+      background: var(--secondary);
+      transition: all 0.3s;
+      transform: translateX(-50%);
+    }
+
+    .nav-links li a:hover::after {
+      width: 80%;
+    }
+
+    .nav-links li a:hover {
+      color: var(--secondary);
+    }
+
+    .login-btn {
+      background-color: var(--secondary);
+      border-radius: 20px;
+      padding: 8px 20px;
+    }
+
+    .login-btn:hover {
+      background-color: #0d6efd;
+      transform: translateY(-2px);
+    }
+
+    /* Mobile Menu Toggle */
+    .menu-toggle {
+      display: none;
+      flex-direction: column;
+      cursor: pointer;
+    }
+
+    .menu-toggle span {
+      width: 25px;
+      height: 3px;
+      background-color: #fff;
+      margin: 3px 0;
+      transition: 0.3s;
+      border-radius: 2px;
+    }
+
+    /* Responsive Styles */
+    @media (max-width: 768px) {
+      .menu-toggle {
+        display: flex;
+      }
+
+      .nav-links {
+        position: fixed;
+        top: 70px;
+        left: 0;
+        width: 100%;
+        background-color: var(--primary);
+        flex-direction: column;
+        align-items: center;
+        padding: 30px 0;
+        transform: translateY(-100%);
+        opacity: 0;
+        transition: transform 0.4s ease, opacity 0.4s ease;
+        z-index: 999;
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+      }
+
+      .nav-links.active {
+        transform: translateY(0);
+        opacity: 1;
+      }
+
+      .nav-links li {
+        margin: 15px 0;
+      }
+    }
+
+    /* Main content padding to account for fixed navbar */
+    main {
+      margin-top: 70px;
+      flex: 1;
+    }
+
+    /* 🏠 Hero Section */
+    .about-hero {
+      background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), 
+                  url('https://images.unsplash.com/photo-1523580494863-6f3031224c94?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80') center/cover no-repeat;
+      color: #fff;
+      text-align: center;
+      padding: 120px 20px 80px;
+    }
+
+    .about-hero h1 {
+      font-size: 2.5rem;
+      margin-bottom: 15px;
+      text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+    }
+
+    .about-hero p {
+      font-size: 1.1rem;
+      max-width: 700px;
+      margin: 0 auto;
+      text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+    }
+
+    /* 🧭 Mission & Vision Section */
+    .mission-vision {
+      max-width: 1100px;
+      margin: 60px auto;
+      padding: 0 20px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 40px;
+      justify-content: center;
+    }
+
+    .mission, .vision {
+      flex: 1 1 400px;
+      background-color: #fff;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+      text-align: center;
+      transition: transform 0.3s ease;
+    }
+
+    .mission:hover, .vision:hover {
+      transform: translateY(-5px);
+    }
+
+    .mission h2, .vision h2 {
+      font-size: 1.8rem;
+      color: var(--primary);
+      margin-bottom: 20px;
+      position: relative;
+    }
+
+    .mission h2::after, .vision h2::after {
+      content: '';
+      display: block;
+      width: 60px;
+      height: 3px;
+      background-color: var(--secondary);
+      margin: 10px auto;
+    }
+
+    .mission p, .vision p {
+      color: var(--gray);
+      font-size: 1rem;
+      line-height: 1.7;
+    }
+
+    /* 🌟 Our Story Section */
+    .our-story {
+      max-width: 1100px;
+      margin: 60px auto;
+      padding: 0 20px;
+      text-align: center;
+    }
+
+    .our-story h2 {
+      font-size: 2rem;
+      color: var(--dark);
+      margin-bottom: 30px;
+      position: relative;
+    }
+
+    .our-story h2::after {
+      content: '';
+      display: block;
+      width: 80px;
+      height: 3px;
+      background-color: var(--secondary);
+      margin: 10px auto;
+    }
+
+    .story-content {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 40px;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .story-text {
+      flex: 1 1 500px;
+      text-align: left;
+    }
+
+    .story-text p {
+      margin-bottom: 20px;
+      color: var(--gray);
+      font-size: 1rem;
+      line-height: 1.7;
+    }
+
+    .story-image {
+      flex: 1 1 400px;
+    }
+
+    .story-image img {
+      width: 100%;
+      border-radius: 10px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    /* 👥 Team Section */
+    .team-section {
+      max-width: 1100px;
+      margin: 60px auto;
+      padding: 0 20px;
+      text-align: center;
+    }
+
+    .team-section h2 {
+      font-size: 2rem;
+      color: var(--dark);
+      margin-bottom: 30px;
+      position: relative;
+    }
+
+    .team-section h2::after {
+      content: '';
+      display: block;
+      width: 80px;
+      height: 3px;
+      background-color: var(--secondary);
+      margin: 10px auto;
+    }
+
+    .team-cards {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 30px;
+    }
+
+    .team-card {
+      background-color: #fff;
+      width: 250px;
+      border-radius: 10px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+      padding: 25px 20px;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .team-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+    }
+
+    .team-card img {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin-bottom: 15px;
+      border: 3px solid var(--secondary);
+    }
+
+    .team-card h3 {
+      font-size: 1.2rem;
+      color: var(--primary);
+      margin-bottom: 5px;
+    }
+
+    .team-card p {
+      font-size: 0.9rem;
+      color: var(--gray);
+      margin-bottom: 10px;
+    }
+
+    .team-card .role {
+      color: var(--secondary);
+      font-weight: 600;
+    }
+
+    /* 📊 Impact Section */
+    .impact-section {
+      max-width: 1100px;
+      margin: 60px auto;
+      padding: 0 20px;
+      text-align: center;
+    }
+
+    .impact-section h2 {
+      font-size: 2rem;
+      color: var(--dark);
+      margin-bottom: 30px;
+      position: relative;
+    }
+
+    .impact-section h2::after {
+      content: '';
+      display: block;
+      width: 80px;
+      height: 3px;
+      background-color: var(--secondary);
+      margin: 10px auto;
+    }
+
+    .impact-stats {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 40px;
+      margin-bottom: 40px;
+    }
+
+    .stat {
+      background-color: #fff;
+      width: 200px;
+      padding: 25px 20px;
+      border-radius: 10px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+      transition: transform 0.3s ease;
+    }
+
+    .stat:hover {
+      transform: translateY(-5px);
+    }
+
+    .stat-number {
+      font-size: 2.5rem;
+      font-weight: bold;
+      color: var(--primary);
+      margin-bottom: 10px;
+    }
+
+    .stat-text {
+      font-size: 1rem;
+      color: var(--gray);
+    }
+
+    .impact-content {
+      text-align: left;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .impact-content p {
+      margin-bottom: 20px;
+      color: var(--gray);
+      font-size: 1rem;
+      line-height: 1.7;
+    }
+
+    /* 🤝 Partners Section */
+    .partners-section {
+      max-width: 1100px;
+      margin: 60px auto;
+      padding: 0 20px;
+      text-align: center;
+    }
+
+    .partners-section h2 {
+      font-size: 2rem;
+      color: var(--dark);
+      margin-bottom: 30px;
+      position: relative;
+    }
+
+    .partners-section h2::after {
+      content: '';
+      display: block;
+      width: 80px;
+      height: 3px;
+      background-color: var(--secondary);
+      margin: 10px auto;
+    }
+
+    .partners-logos {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .partner-logo {
+      width: 150px;
+      height: 80px;
+      background-color: #fff;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      padding: 10px;
+      transition: transform 0.3s ease;
+    }
+
+    .partner-logo:hover {
+      transform: translateY(-3px);
+    }
+
+    .partner-logo img {
+      max-width: 100%;
+      max-height: 100%;
+    }
+
+    /* 🌍 Advanced Footer */
+    footer {
+      background: var(--dark);
+      color: white;
+      padding: 70px 0 20px;
+      margin-top: auto;
+    }
+
+    .footer-content {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 40px;
+      margin-bottom: 50px;
+    }
+
+    .footer-column h3 {
+      font-size: 1.3rem;
+      margin-bottom: 25px;
+      position: relative;
+      padding-bottom: 10px;
+    }
+
+    .footer-column h3::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 40px;
+      height: 3px;
+      background: var(--secondary);
+    }
+
+    .footer-links {
+      list-style: none;
+    }
+
+    .footer-links li {
+      margin-bottom: 12px;
+    }
+
+    .footer-links a {
+      color: #bbb;
+      transition: all 0.3s;
+    }
+
+    .footer-links a:hover {
+      color: var(--secondary);
+      padding-left: 5px;
+    }
+
+    .social-links {
+      display: flex;
+      gap: 15px;
+      margin-top: 20px;
+    }
+
+    .social-link {
+      width: 45px;
+      height: 45px;
+      background: var(--primary);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      transition: all 0.3s;
+    }
+
+    .social-link:hover {
+      background: var(--secondary);
+      transform: translateY(-5px);
+    }
+
+    .footer-bottom {
+      text-align: center;
+      padding-top: 30px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      color: #bbb;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 992px) {
+      .footer-content {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .about-hero h1 {
+        font-size: 2rem;
+      }
+      
+      .about-hero p {
+        font-size: 1rem;
+      }
+      
+      .mission h2, .vision h2,
+      .our-story h2,
+      .team-section h2,
+      .impact-section h2,
+      .partners-section h2 {
+        font-size: 1.7rem;
+      }
+      
+      .story-content {
+        flex-direction: column;
+      }
+      
+      .story-text {
+        text-align: center;
+      }
+      
+      .footer-content {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 🌟 Advanced Navbar -->
+  <header>
+    <nav class="navbar" id="navbar">
+      <div class="logo">
+        <i class="fas fa-graduation-cap"></i>
+        Smart<span>Hub</span>
+      </div>
+      
+      <!-- Mobile Menu Toggle -->
+      <div class="menu-toggle" id="menu-toggle">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+      
+      <ul class="nav-links" id="nav-links">
+        <li><a href="/index.html">Home</a></li>
+        <li><a href="/about.html">About</a></li>
+        <li><a href="/courses.html">Courses</a></li>
+        <li><a href="/contact.html">Contact</a></li>
+        <li><a href="/login.html" class="login-btn">Login</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Main Content -->
+  <main>
+    <!-- 🏠 About Hero Section -->
+    <section class="about-hero">
+      <h1>About Smart Education Hub</h1>
+      <p>Transforming education in North Eastern Kenya through innovative digital solutions</p>
+    </section>
+
+    <!-- 🧭 Mission & Vision Section -->
+    <section class="mission-vision">
+      <div class="mission">
+        <h2>Our Mission</h2>
+        <p>To bridge the education gap in marginalized regions of North Eastern Kenya by providing equal access to quality digital learning resources for students and teachers, empowering them to achieve their full potential regardless of geographical constraints.</p>
+      </div>
+      
+      <div class="vision">
+        <h2>Our Vision</h2>
+        <p>We envision a future where every learner in Kenya, regardless of their location or background, has access to the educational tools and resources needed to succeed in an increasingly digital world.</p>
+      </div>
+    </section>
+
+    <!-- 🌟 Our Story Section -->
+    <section class="our-story">
+      <h2>Our Story</h2>
+      <div class="story-content">
+        <div class="story-text">
+          <p>Smart Education Hub was founded in 2023 in response to the significant educational disparities faced by students in North Eastern Kenya. While urban centers enjoyed access to digital learning platforms and resources, rural and marginalized communities were left behind.</p>
+          
+          <p>Our founders, a group of educators and technology professionals from the region, recognized that the digital divide was exacerbating existing educational inequalities. They set out to create a solution that would leverage technology to bridge this gap while being mindful of the infrastructure limitations in these areas.</p>
+          
+          <p>Today, Smart Education Hub serves over 5,000 students and 200 teachers across 15 schools in North Eastern Kenya, with plans to expand to other marginalized regions in the coming years.</p>
+        </div>
+        <div class="story-image">
+          <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Students learning with technology">
+        </div>
+      </div>
+    </section>
+
+    <!-- 👥 Team Section -->
+    <section class="team-section">
+      <h2>Our Team</h2>
+      <div class="team-cards">
+        <div class="team-card">
+          <img src="/images/hazmi.png" alt="Dr. Amina Hassan">
+          <h3>Dr. Amin Hassan</h3>
+          <p class="role">Founder & Executive Director</p>
+          <p>Former education officer with 15 years of experience in rural education development.</p>
+        </div>
+        
+        <div class="team-card">
+          <img src="/images/dini.png" alt="Mohamed Abdullahi">
+          <h3>Mohamed Abdullahi</h3>
+          <p class="role">Technology Director</p>
+          <p>Software engineer specializing in low-bandwidth educational solutions.</p>
+        </div>
+        
+        <div class="team-card">
+          <img src="/images/zey.png" alt="Fatima Ali">
+          <h3>Fatima Ali</h3>
+          <p class="role">Curriculum Specialist</p>
+          <p>Former teacher with expertise in developing context-appropriate learning materials.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 📊 Impact Section -->
+    <section class="impact-section">
+      <h2>Our Impact</h2>
+      <div class="impact-content">
+        <p>Since our inception, Smart Education Hub has made significant strides in improving educational outcomes in North Eastern Kenya. Our digital learning platform has enabled students in remote areas to access the same quality of educational resources as their urban counterparts.
+          We've observed an 85% improvement in test scores among students who regularly use our platform, and 92% of teachers report increased student engagement in classrooms where our resources are implemented.
+        </p>
+        
+      </div>
+      <div class="impact-stats">
+        <div class="stat">
+          <div class="stat-number">5,000+</div>
+          <div class="stat-text">Students Reached</div>
+        </div>
+        
+        <div class="stat">
+          <div class="stat-number">200+</div>
+          <div class="stat-text">Teachers Trained</div>
+        </div>
+        
+        <div class="stat">
+          <div class="stat-number">15</div>
+          <div class="stat-text">Partner Schools</div>
+        </div>
+        
+        <div class="stat">
+          <div class="stat-number">85%</div>
+          <div class="stat-text">Improved Test Scores</div>
+        </div>
+      </div>
+    </section>
+
+    
+  </main>
+
+  <!-- 🌍 Advanced Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-column">
+          <h3>Smart Education Hub</h3>
+          <p>Empowering students and teachers in North Eastern Kenya with equal access to quality learning resources.</p>
+          <div class="social-links">
+            <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+            <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+            <a href="#" class="social-link"><i class="fab fa-linkedin-in"></i></a>
+          </div>
+        </div>
+        <div class="footer-column">
+          <h3>Quick Links</h3>
+          <ul class="footer-links">
+            <li><a href="/index.html">Home</a></li>
+            <li><a href="/about.html">About Us</a></li>
+            <li><a href="/courses.html">Courses</a></li>
+            <li><a href="/contact.html">Contact</a></li>
+            <li><a href="/login.html">Login</a></li>
+          </ul>
+        </div>
+        <div class="footer-column">
+          <h3>Courses</h3>
+          <ul class="footer-links">
+            <li><a href="/courses.html">Web Development</a></li>
+            <li><a href="/courses.html">Data Analysis</a></li>
+            <li><a href="/courses.html">Graphic Design</a></li>
+            <li><a href="/courses.html">Mathematics</a></li>
+            <li><a href="/courses.html">Science</a></li>
+          </ul>
+        </div>
+        <div class="footer-column">
+          <h3>Contact Info</h3>
+          <ul class="footer-links">
+            <li><i class="fas fa-map-marker-alt"></i> North Eastern Kenya</li>
+            <li><i class="fas fa-phone"></i> +254 700 123 456</li>
+            <li><i class="fas fa-envelope"></i> info@smarteduhub.org</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2025 Smart Education Hub. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  
+</body>
+</html>
